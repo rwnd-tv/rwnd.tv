@@ -43,6 +43,30 @@ Format:
       some other way (e.g. installing it alongside TS 6 rather than
       replacing it).
 
+- [ ] **Drop the Postgres 16 client and unpin Alpine** (2026-12-07 12:15 added)
+
+      `node:26-alpine` moved to Alpine 3.25 on 4 Dec 2026, which no
+      longer has `postgresql16-client`, so every image build failed at the
+      runtime stage's `apk add`. The Dockerfile is pinned to
+      `node:26-alpine3.24` to keep the 16 client, because both of the
+      project's own databases (prod and dev) run Postgres 16 and the
+      backup job needs a `pg_dump` matching the server's major version
+      (ADR 0008).
+
+      The pin is a stopgap: Node publishes images only for the two newest
+      Alpine releases, so 3.24 stops getting Node updates some time after
+      Alpine 3.26 arrives (likely mid-2027). Decline any Dependabot PR
+      that moves the tag to 3.25 until this item is done.
+
+      Plan: upgrade prod's and dev's databases to Postgres 18 when they
+      move to the new server (prod's moves by dump, restore and compare
+      anyway). Then, in one change: drop `postgresql16-client` from the
+      Dockerfile and remove the pin; add `postgresql19-client`, which
+      Alpine 3.25 has; move `docker-compose.yml` and CI from
+      `postgres:16-alpine` to 18; update ADR 0008 and the Dockerfile's
+      `pg_dump` comment; and add an upgrade note for self-hosters still on
+      Postgres 16, whose backups would otherwise stop.
+
 ## TV Shows / Movies gallery follow-ups
 
 - [ ] **Virtualize the gallery grid if libraries grow** (2026-08-19 15:25)

@@ -1,6 +1,10 @@
 # syntax=docker/dockerfile:1.7
 
-FROM node:26-alpine AS base
+# Alpine pinned to 3.24 in both stages: 3.25 (node:26-alpine from 4 Dec 2026)
+# dropped postgresql16-client, which the runtime stage needs for pg_dump
+# against Postgres 16 servers (see the apk add line below). Unpin once 16
+# support is dropped; see "Drop the Postgres 16 client" in docs/TODO.md.
+FROM node:26-alpine3.24 AS base
 RUN npm install -g corepack@latest && corepack enable
 WORKDIR /app
 
@@ -23,7 +27,7 @@ RUN pnpm --filter @rwnd/api deploy --prod --legacy /out/api
 RUN pnpm --filter @rwnd/db deploy --prod --legacy /out/db
 
 # --- runtime: just the two deployable subsets, the built SPA, and Node ---
-FROM node:26-alpine AS runtime
+FROM node:26-alpine3.24 AS runtime
 # apk upgrade: picks up patched OS packages (e.g. libcrypto3/libssl3) ahead of
 # the next node:26-alpine release — this is what the CI/release Trivy scans
 # check for (M3 security review, F-19). Also drop the base image's bundled

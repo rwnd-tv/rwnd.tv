@@ -10,18 +10,26 @@ keep it separate from the person building it.
 ## Deploying to dev.rwnd.tv
 
 **No git commit or push is needed to deploy to dev.** `rwnd-tv-dev` builds
-from the working copy on the home-server (`~/projects/rwnd.tv`),
+from the working copy on Mini-PC-Server (`~/projects/rwnd.tv`),
 uncommitted edits included, not from a pushed/pulled image. Never gate a
 dev deploy on committing first, and never ask whether to commit first
 before offering to deploy to dev. To deploy the current working copy, on
-the home-server:
+Mini-PC-Server:
 
 ```
-cd /pool/docker && docker compose build rwnd-tv-dev && docker compose up -d rwnd-tv-dev
+cd /srv/docker && docker compose build rwnd-tv-dev && docker compose up -d rwnd-tv-dev
 ```
 
 Notes:
 
+- Prod (`rwnd-tv`) and dev (`rwnd-tv-dev`) both live in Mini-PC-Server's
+  shared `/srv/docker/docker-compose.yaml`, on loopback ports 93 and 94
+  behind Nginx Proxy Manager. That file runs every service on the
+  machine, so always name the service: never a bare
+  `docker compose up -d`.
+- Both instances' databases run Postgres 18 (`postgres:18-alpine`). The
+  test suite and CI still use Postgres 16 until the "Drop the Postgres
+  16 client" item in `docs/TODO.md` is done.
 - The container's entrypoint runs DB migrations automatically on start, so
   schema changes deploy correctly too; no separate migration step.
 - Committing/pushing is a separate, later decision, batched to end of
@@ -54,12 +62,12 @@ a floating tag) only updates on a version tag push:
 4. Verify the published image is actually signed by this repo's own
    release workflow before touching prod. See
    `docs/self-hosting.md#verifying-the-image` for the exact `cosign
-verify` command. cosign isn't installed everywhere; if missing on the
-   home-server, install to `~/bin/cosign` (a user-writable path, since
+verify` command. cosign isn't installed everywhere; if missing on
+   Mini-PC-Server, install to `~/bin/cosign` (a user-writable path, since
    `sudo` isn't available non-interactively over SSH) rather than skip
    the check.
-5. Prod's `rwnd-tv` service lives in the home-server's single shared
-   `/pool/docker/docker-compose.yaml` (alongside every other service
+5. Prod's `rwnd-tv` service lives in Mini-PC-Server's single shared
+   `/srv/docker/docker-compose.yaml` (alongside every other service
    there, so edit only the one `image:` line), pinned by digest rather
    than by a floating tag: a digest can't be silently swapped out from
    under the running container the way even `:latest` itself could be,
@@ -74,15 +82,19 @@ ghcr.io/rwnd-tv/rwnd.tv:X.Y.Z`, replace the old digest in that one
    `image:` line, then:
 
    ```
-   cd /pool/docker && docker compose pull rwnd-tv && docker compose up -d rwnd-tv
+   cd /srv/docker && docker compose pull rwnd-tv && docker compose up -d rwnd-tv
    ```
+
+   `/srv/docker` is a git repository, and the nightly job (below)
+   refuses to deploy while it has uncommitted changes, so don't leave
+   the digest edit uncommitted there.
 
 Deploy to dev the same way afterward (see above) so both instances track
 the same released version, not just prod.
 
 ## Nightly maintenance job
 
-A job on the home-server runs every morning at 05:00 UK time (documented
+A job on Mini-PC-Server runs every morning at 05:00 UK time (documented
 in the private home-server repo, `rwnd-nightly.md`). James set it up and
 authorised what it does:
 
@@ -96,10 +108,14 @@ authorised what it does:
 - emails James a report every night.
 
 Its commits, tags and prod digest changes are expected, not surprises.
+After a prod deploy it commits the new image digest to the `/srv/docker`
+git repository.
+
 It only releases or deploys when `~/projects/rwnd.tv` is clean, on
-`main` and has no unpushed commits, so a session that leaves work
-uncommitted overnight makes it skip its deploys (it says so in the
-report and tries again the next night).
+`main` and has no unpushed commits, and when `/srv/docker` has no other
+uncommitted changes. A session that leaves work uncommitted overnight in
+either place makes it skip its deploys (it says so in the report and
+tries again the next night).
 
 ## Closing out a milestone
 

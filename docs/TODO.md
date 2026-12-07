@@ -48,24 +48,43 @@ Format:
       `node:26-alpine` moved to Alpine 3.25 on 4 Dec 2026, which no
       longer has `postgresql16-client`, so every image build failed at the
       runtime stage's `apk add`. The Dockerfile is pinned to
-      `node:26-alpine3.24` to keep the 16 client, because both of the
-      project's own databases (prod and dev) run Postgres 16 and the
-      backup job needs a `pg_dump` matching the server's major version
-      (ADR 0008).
+      `node:26-alpine3.24` to keep the 16 client, because the backup job
+      needs a `pg_dump` matching the server's major version (ADR 0008),
+      and at the time both of the project's own databases (prod and dev)
+      ran Postgres 16.
 
       The pin is a stopgap: Node publishes images only for the two newest
       Alpine releases, so 3.24 stops getting Node updates some time after
       Alpine 3.26 arrives (likely mid-2027). Decline any Dependabot PR
       that moves the tag to 3.25 until this item is done.
 
-      Plan: upgrade prod's and dev's databases to Postgres 18 when they
-      move to the new server (prod's moves by dump, restore and compare
-      anyway). Then, in one change: drop `postgresql16-client` from the
+      Prod's and dev's databases moved to Postgres 18
+      (`postgres:18-alpine`) with the move to the new server on
+      2026-12-07, so the project's own instances no longer need the 16
+      client. The test suite (`scripts/test-full.sh`) and CI still run
+      Postgres 16 until this item is done.
+
+      Remaining, in one change: drop `postgresql16-client` from the
       Dockerfile and remove the pin; add `postgresql19-client`, which
       Alpine 3.25 has; move `docker-compose.yml` and CI from
       `postgres:16-alpine` to 18; update ADR 0008 and the Dockerfile's
       `pg_dump` comment; and add an upgrade note for self-hosters still on
-      Postgres 16, whose backups would otherwise stop.
+      Postgres 16, whose backups would otherwise stop. Move
+      `scripts/test-full.sh` and `CONTRIBUTING.md` to 18 at the same
+      time.
+
+- [ ] **Dev container doesn't stop cleanly** (2026-12-07 18:27 added)
+
+      `docker compose stop rwnd-tv-dev` waits the full 10-second grace
+      period and then kills the container (exit 137), so it isn't
+      shutting down on `SIGTERM`. Possible causes are the entrypoint
+      script not handing the signal on to Node, or the API not closing
+      its server and database pool when it gets one.
+
+      Look into why, and check whether prod's `rwnd-tv` does the same,
+      since it is built from the same Dockerfile. A kill mid-request or
+      mid-backup is harmless most of the time, but it shouldn't be how
+      every restart ends.
 
 ## TV Shows / Movies gallery follow-ups
 

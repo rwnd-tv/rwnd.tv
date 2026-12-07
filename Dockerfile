@@ -28,6 +28,13 @@ RUN pnpm --filter @rwnd/db deploy --prod --legacy /out/db
 
 # --- runtime: just the two deployable subsets, the built SPA, and Node ---
 FROM node:26-alpine3.24 AS runtime
+# The app's user, created first and with fixed IDs, because the volumes
+# (/data/backups, /data/db-backups) are owned by 100:101 on existing installs.
+# With -S alone the IDs depend on which system users the packages below add:
+# busybox 1.37.0-r32 added klogd, which took 100:101 and pushed rwnd to
+# 101:102 in the 1.3.14 image, so it couldn't write its own backups. If
+# either ID is ever taken first, addgroup/adduser fail the build.
+RUN addgroup -S -g 101 rwnd && adduser -S -u 100 -G rwnd rwnd
 # apk upgrade: picks up patched OS packages (e.g. libcrypto3/libssl3) ahead of
 # the next node:26-alpine release — this is what the CI/release Trivy scans
 # check for (M3 security review, F-19). Also drop the base image's bundled
@@ -48,7 +55,6 @@ RUN apk upgrade --no-cache && \
 # matching binary from /usr/libexec/postgresqlNN/pg_dump. ~9.4MB for all
 # three. Add the next major here when alpine gains it.
 RUN apk add --no-cache postgresql16-client postgresql17-client postgresql18-client
-RUN addgroup -S rwnd && adduser -S rwnd -G rwnd
 WORKDIR /app
 
 COPY --from=build /out/api ./api

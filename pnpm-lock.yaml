@@ -78,8 +78,8 @@ importers:
         specifier: ^4.13.23
         version: 4.13.23
       nodemailer:
-        specifier: ^10.6.3
-        version: 10.6.3
+        specifier: ^10.6.6
+        version: 10.6.6
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -2452,8 +2452,8 @@ packages:
     resolution: {integrity: sha512-D9UOmYG3UH1V+ENW56t5QXBwJw1YEY18ruVeus89Rw+SyIgjPkCO84bRzO3uNIYosJbNwiabWVn48o3uJLjxFQ==}
     engines: {node: '>=18'}
 
-  nodemailer@10.6.3:
-    resolution: {integrity: sha512-Dv3Q5hYfKOhVzrs6NeJDJm29wurE9pgoVLu7u/o7yvyRQxh1TFTVMPmBtgAZA7SS3SP2nC3RcwMf7vgxlyc21g==}
+  nodemailer@10.6.6:
+    resolution: {integrity: sha512-ExGtgSByaI7csV6iLLlyFGMRo8c9xvVR+p8zvnguI4/ndjIHpAiSlA3mK7G6GGzl6IkCUvdt2ibUnf4SBDOHoA==}
     engines: {node: '>=20.0.0'}
 
   object-assign@4.1.1:
@@ -4767,7 +4767,7 @@ snapshots:
 
   node-releases@2.0.53: {}
 
-  nodemailer@10.6.3: {}
+  nodemailer@10.6.6: {}
 
   object-assign@4.1.1: {}
 

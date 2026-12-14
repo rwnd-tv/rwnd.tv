@@ -86,6 +86,23 @@ Format:
       mid-backup is harmless most of the time, but it shouldn't be how
       every restart ends.
 
+- [ ] **API docs page is blank** (2026-12-14 14:45 added)
+
+      `/api/docs` (the Swagger UI page for the API) loads as an empty
+      white page on both prod and dev. Swagger UI fetches its script and
+      stylesheet from a public CDN (`cdn.jsdelivr.net`) and starts itself
+      with an inline script, and the Content Security Policy only allows
+      scripts and styles from the app's own origin, so the browser blocks
+      all three. It has most likely been broken since the CSP was added
+      in the M3 security review (2026-08-29); no test loads the page in a
+      browser, so nothing caught it.
+
+      Options: serve Swagger UI's files from the app itself so the CSP
+      can stay as strict as it is; relax the CSP for that one route only;
+      or remove the page, if nobody needs it (the raw spec at
+      `/api/v1/openapi.json` would still be there). Whichever is chosen,
+      add a test that would catch the page breaking again.
+
 ## TV Shows / Movies gallery follow-ups
 
 - [ ] **Virtualize the gallery grid if libraries grow** (2026-08-19 15:25)

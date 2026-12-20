@@ -105,6 +105,10 @@ authorised what it does:
 - when a security alert closed, cuts a patch release ("Bump version to
   X.Y.Z" plus tag) and deploys it to prod and dev, rolling prod back
   automatically if it isn't healthy; otherwise deploys dev only;
+- suggests a prod release, in the report and its subject, when a major
+  update to something prod runs has waited 7 days, or any other change to
+  what prod runs has waited 30. It never cuts that release itself: James
+  asks for it, and it follows "Deploying to rwnd.tv (prod)" above;
 - emails James a report every night.
 
 Its commits, tags and prod digest changes are expected, not surprises.

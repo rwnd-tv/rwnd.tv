@@ -53,6 +53,16 @@ You're welcome to run it yourself, fork it, and change it however you like under
 <br><sub>History, full size: <a href="docs/screenshots/history-en-US-light.webp">light</a> · <a href="docs/screenshots/history-en-US-dark.webp">dark</a></sub>
 </td>
 </tr>
+<tr>
+<td align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/stats-en-US-dark.webp"><img src="docs/screenshots/stats-en-US-light.webp" alt="Stats: a year's totals, monthly activity, and a day-of-week/hour-of-day heatmap"></picture>
+<br><sub>Stats, full size: <a href="docs/screenshots/stats-en-US-light.webp">light</a> · <a href="docs/screenshots/stats-en-US-dark.webp">dark</a></sub>
+</td>
+<td align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/movies-en-US-dark.webp"><img src="docs/screenshots/movies-en-US-light.webp" alt="Movies gallery, poster wall with ratings"></picture>
+<br><sub>Movies gallery, full size: <a href="docs/screenshots/movies-en-US-light.webp">light</a> · <a href="docs/screenshots/movies-en-US-dark.webp">dark</a></sub>
+</td>
+</tr>
 </table>
 
 ## Features

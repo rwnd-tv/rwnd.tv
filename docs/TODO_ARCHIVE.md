@@ -5781,3 +5781,19 @@ up -d` pull-based quick start test (no local Docker CLI reachable
       behavior. Each stage verified against real data on dev.rwnd.tv
       (stage 3's ratings section tested live by rating and un-rating a
       title, since the reference account itself had no ratings yet).
+
+- [x] **No screenshot of the Stats page** (2026-09-23 added, done 2026-12-20; Not yet scheduled)
+
+      `tools/screenshots/capture.ts`'s page list had no `/stats` entry, found
+      scanning for stale docs ahead of the M6 version cut. The page worked
+      fine without one; this was a visual-completeness gap, not a
+      functional one. It needed a seeded reference account with enough real
+      watch/rating history for the page to look representative (an empty
+      Stats page screenshots badly), then a `/stats` entry added to the
+      list and the tool re-run.
+
+      Done 2026-12-20 alongside retaking every README screenshot (the old
+      set predated the Stats page): a `/stats` entry that picks the
+      current year first, so the activity chart shows months rather than
+      one bar for a seeded account, and a fourth README row pairing Stats
+      with the Movies gallery.

@@ -32,7 +32,7 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { chromium, type Browser, type BrowserContext } from 'playwright'
+import { chromium, type Browser, type BrowserContext, type Page } from 'playwright'
 import sharp from 'sharp'
 
 const BASE_URL = process.env.BASE_URL ?? 'http://localhost:3000'
@@ -62,6 +62,8 @@ interface Shot {
   /** Extra settle time beyond `networkidle`, for a query that resolves
    * and re-renders just after the last request finishes. */
   settleMs?: number
+  /** Puts the page into the state worth showing, after it loads. */
+  prepare?: (page: Page) => Promise<void>
 }
 
 interface Preferences {
@@ -149,6 +151,21 @@ function buildShots(showSlug: string | undefined): Shot[] {
     // session cookie last selected, and a fresh capture context has
     // none, so this is always the default (Agenda since 2026-09-09).
     { name: 'calendar', path: '/calendar', viewport: VIEWPORT, settleMs: 700 },
+    // Charts render after their queries resolve, hence the longer settle.
+    {
+      name: 'stats',
+      path: '/stats',
+      viewport: VIEWPORT,
+      settleMs: 1000,
+      // "All time" draws one bar per year, and a seeded account's history
+      // all falls in the last year or so; a single year shows one per month.
+      prepare: async (page) => {
+        await page
+          .getByRole('combobox', { name: 'Year' })
+          .selectOption(String(new Date().getFullYear()))
+        await page.waitForLoadState('networkidle')
+      },
+    },
     { name: 'import', path: '/import', viewport: VIEWPORT, settleMs: 300 },
     // Whole /settings page — includes the Webhooks panel the "Connecting
     // Plex" doc section needs. Deliberately never creates a webhook here:
@@ -205,6 +222,7 @@ async function captureLocaleTheme(
       await page.setViewportSize(shot.viewport)
       await page.goto(shot.path)
       await page.waitForLoadState('networkidle')
+      if (shot.prepare) await shot.prepare(page)
       if (shot.settleMs) await page.waitForTimeout(shot.settleMs)
       const png = await page.screenshot()
       const filename = `${shot.name}-${locale}-${theme}.webp`

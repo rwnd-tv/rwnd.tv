@@ -44,9 +44,9 @@ image tag; `latest` (and prod, which is pinned to a specific digest, not
 a floating tag) only updates on a version tag push:
 
 1. Before bumping the version, scan `README.md`, `docs/self-hosting.md`,
-   `CONTRIBUTING.md`, relevant ADRs, `docs/screenshots/`, and the landing
-   page copy for anything that's gone stale relative to the commits since
-   the last tag (a version number baked into prose, a milestone claim
+   `CONTRIBUTING.md`, relevant ADRs, and `docs/screenshots/` for
+   anything that's gone stale relative to the commits since the last tag
+   (a version number baked into prose, a milestone claim
    that's since moved, a feature description missing something that
    shipped). Flag it and ask whether to update first, rather than cutting
    the version and coming back to docs afterward. A quick scan is enough;
@@ -191,8 +191,9 @@ already avoids em-dashes.
 
 ## Public-facing design surfaces
 
-An earlier version of the landing page converged too closely, in
-structure and visual treatment, on another project's marketing site.
+An earlier version of the landing page (since removed) converged too
+closely, in structure and visual treatment, on another project's
+marketing site.
 Unintentional, no copied text or code, but close enough to be worth
 avoiding going forward.
 
@@ -205,7 +206,6 @@ fresh check each time rather than by keeping a standing list anywhere,
 public or private; the check is a one-off step in the process, not an
 artifact to maintain.
 
-The landing page is the obvious case, but the same risk applies to any
-other public-facing surface built the same way with little existing
-precedent in this app to anchor it: the README's structure, an
+The same risk applies to any public-facing surface built the same way
+with little existing precedent in this app to anchor it: the README's structure, an
 onboarding flow, and so on.

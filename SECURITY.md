@@ -2,10 +2,10 @@
 
 ## Supported Versions
 
-rwnd.tv is at v1.0.0, a small, part-time-maintained project moving quickly.
-Only the latest tagged release (`:latest` image) and `main` (`:edge` image)
-receive fixes; there's no support for older tagged versions once a new one
-ships. Self-hosters should upgrade promptly; see
+rwnd.tv is a personal project, shared as is, with no promise of timely
+security fixes. Any fix goes into `main` (`:edge` image) and the next tagged
+release (`:latest` image); older versions are never patched. Self-hosters
+should upgrade promptly; see
 [docs/self-hosting.md](docs/self-hosting.md#upgrading).
 
 ## Reporting a Vulnerability
@@ -19,9 +19,8 @@ for this repository, or email james.bulman@rwnd.tv with details. Please include:
 - Steps to reproduce it
 - Any relevant logs or proof-of-concept code
 
-You should get an acknowledgement within a few days. This is a small,
-part-time-maintained project, so please be patient, but reports are taken
-seriously and fixes are prioritised over new features.
+Security reports are welcome and will be read, but there's no guaranteed
+response or fix time.
 
 ## Scope
 

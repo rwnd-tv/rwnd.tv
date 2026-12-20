@@ -12,8 +12,8 @@ watchlists.
 Reproducible by design: every run clears the account's existing history,
 ratings and watchlists first (`POST /account/clear-data`), then reseeds
 from `titles.ts` from scratch. Running it twice leaves the account in the
-same state as running it once, so it's safe to rerun whenever the landing
-page or docs screenshots need refreshing as the app evolves.
+same state as running it once, so it's safe to rerun whenever the README
+screenshots need refreshing as the app evolves.
 
 ## Setup
 
@@ -42,7 +42,6 @@ Then capture the screenshots as usual:
 ```sh
 cd ../screenshots
 BASE_URL=https://dev.rwnd.tv EMAIL=demo@example.com PASSWORD=... pnpm start
-TARGET=landing BASE_URL=https://dev.rwnd.tv EMAIL=demo@example.com PASSWORD=... pnpm start
 ```
 
 ## Keeping it current

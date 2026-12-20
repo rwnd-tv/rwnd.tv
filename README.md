@@ -10,9 +10,15 @@ rwnd.tv (rewind dot tv) is an open source, self-hosted app for tracking the TV s
 
 > **Built with Claude Code.** This project's author isn't a web developer and is building rwnd.tv with Claude Code, in the open, from the start. See [docs/vision.md](docs/vision.md) for the full story and intent.
 
+## Support
+
+This is a personal project, built for my own use and shared as is. I don't offer support, and may not respond to issues or pull requests. There's no public rwnd.tv service to sign up for: the instance at [rwnd.tv](https://rwnd.tv) is private.
+
+You're welcome to run it yourself, fork it, and change it however you like under the [MIT license](LICENSE). Docker images are published for my own deployment and are free to use, with no promise of future releases or timely security fixes. If you rely on it, keep your own backups and be prepared to maintain your own copy.
+
 ## Status
 
-**v1.3.15: ready for real use, M1–M6 all done.** Local accounts, search and manual logging, Trakt/CSV import, watchlists and ratings, admin user-management with an owner role and bulk actions, IMDb deep links, personal webcal/iCal calendar feeds for watch history, upcoming episodes, and movie release dates, an in-app Calendar page built on that same data, a Stats page covering totals, time watched, top shows/movies, and viewing-pattern breakdowns, automatic scheduled whole-database backups (plus owner-only restore automation) with admin-editable retention and status, a configurable landing page, and Plex/Jellyfin/Emby/Tautulli webhook ingestion, all backed by a full OWASP ASVS 4.0.3 Level 1 security review. Kodi webhook ingestion (it has no native webhook support, so needs an addon-based approach) is a separate, unscheduled follow-up. See [docs/ROADMAP.md](docs/ROADMAP.md) for the full history and what's next.
+**v1.3.15: ready for real use, M1–M6 all done.** Local accounts, search and manual logging, Trakt/CSV import, watchlists and ratings, admin user-management with an owner role and bulk actions, IMDb deep links, personal webcal/iCal calendar feeds for watch history, upcoming episodes, and movie release dates, an in-app Calendar page built on that same data, a Stats page covering totals, time watched, top shows/movies, and viewing-pattern breakdowns, automatic scheduled whole-database backups (plus owner-only restore automation) with admin-editable retention and status, and Plex/Jellyfin/Emby/Tautulli webhook ingestion, all backed by a full OWASP ASVS 4.0.3 Level 1 security review. Kodi webhook ingestion (it has no native webhook support, so needs an addon-based approach) is a separate, unscheduled follow-up. See [docs/ROADMAP.md](docs/ROADMAP.md) for the full history and what's next.
 
 ## Screenshots
 
@@ -57,7 +63,7 @@ rwnd.tv (rewind dot tv) is an open source, self-hosted app for tracking the TV s
 - **Stats**: a `/stats` page covering totals, time watched, your top shows and movies, a year selector (doubling as a Year in Review recap), an activity-over-time chart, a day-of-week/hour-of-day heatmap, top genres, and a ratings histogram
 - **Getting your data in and out**: Trakt import (OAuth device flow or a ZIP export upload, either works with no callback URL or reachable server), CSV import/export round-tripping the same open format, per-user backup/restore independent of a full database dump, automatic daily whole-database backups with an admin-editable daily/weekly/monthly retention policy, owner-only whole-database restore automation with an automatic pre-restore snapshot as a one-click undo point, and personal webcal/iCal calendar feeds (watch history, upcoming episodes, movie release dates) to subscribe to from Google/Apple/any other compatible calendar app
 - **Automation**: Plex, Jellyfin, Emby and Tautulli webhook ingestion, each logging watches as they happen, with first-class multi-user support (each media-server account linked to its own rwnd.tv user); per-user API tokens back it
-- **Instance**: light/dark/system theming, en-GB/en-US locales, a documented HTTP API (OpenAPI 3.1, session-gated Swagger UI at `/api/docs`), a configurable home page (rwnd.tv's own marketing page, or straight to sign-in, for a self-hosted instance that wants to skip it), and an admin page (user management: a searchable/filterable/sortable list plus a per-user detail page with roles including an owner role immune to demotion, last login, sessions, password reset, account deletion, and bulk actions across several accounts at once; instance settings covering name, registration mode (open/invite/closed), the public admin contact email, and metadata-provider priority order; invite codes to create, list, and revoke when registration is invite-only; plus automatic-backup status, the retained dumps, and the retention policy, editable without shell access)
+- **Instance**: light/dark/system theming, en-GB/en-US locales, a documented HTTP API (OpenAPI 3.1, session-gated Swagger UI at `/api/docs`), and an admin page (user management: a searchable/filterable/sortable list plus a per-user detail page with roles including an owner role immune to demotion, last login, sessions, password reset, account deletion, and bulk actions across several accounts at once; instance settings covering name, registration mode (open/invite/closed), the public admin contact email, and metadata-provider priority order; invite codes to create, list, and revoke when registration is invite-only; plus automatic-backup status, the retained dumps, and the retention policy, editable without shell access)
 
 ## Quick start
 
@@ -115,7 +121,7 @@ Significant design choices and their reasoning are recorded in [docs/adr/](docs/
 
 ## Contributing
 
-Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Please also read the [Code of Conduct](CODE_OF_CONDUCT.md).
+Forking is the best way to take rwnd.tv in your own direction. Issues and pull requests are open, but may not get a response (see [Support](#support)); [CONTRIBUTING.md](CONTRIBUTING.md) covers how to work on the code. Please also read the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Metadata attribution
 

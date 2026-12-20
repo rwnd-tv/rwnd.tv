@@ -1,4 +1,4 @@
-import { createBrowserRouter, RouterProvider } from 'react-router'
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
 import { Layout } from './components/Layout.js'
 import { ProtectedRoute } from './components/ProtectedRoute.js'
 import { AdminRoute } from './components/AdminRoute.js'
@@ -29,7 +29,6 @@ import { AdminPage } from './routes/AdminPage.js'
 import { AdminUserPage } from './routes/AdminUserPage.js'
 import { LinkWebhookAccountPage } from './routes/LinkWebhookAccountPage.js'
 import { NotFoundPage } from './routes/NotFoundPage.js'
-import { LandingPage } from './routes/LandingPage.js'
 
 // Gallery pages render full-viewport-width (see Layout.tsx) rather than the
 // 896px reading column every other page uses — a poster grid wants the
@@ -37,7 +36,9 @@ import { LandingPage } from './routes/LandingPage.js'
 const fullWidthHandle: RouteHandle = { width: 'full' }
 
 const router = createBrowserRouter([
-  { path: '/', element: <LandingPage /> },
+  // LoginPage sends a signed-in user on to /dashboard, and a brand-new
+  // instance to /setup.
+  { path: '/', element: <Navigate to="/login" replace /> },
   { path: '/setup', element: <SetupPage /> },
   { path: '/login', element: <LoginPage /> },
   { path: '/register', element: <RegisterPage /> },

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type FormEvent, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
@@ -7,6 +7,7 @@ import { useSetupStatus } from '../lib/use-setup-status.js'
 import { usePublicSettings } from '../lib/use-public-settings.js'
 import { useAuth } from '../lib/use-auth.js'
 import { resetAuthCache } from '../lib/reset-auth-cache.js'
+import { REPO_URL } from '../lib/repo-url.js'
 import { Card } from '../components/ui/Card.js'
 import { Field } from '../components/ui/Field.js'
 import { Button } from '../components/ui/Button.js'
@@ -22,6 +23,35 @@ import { Spinner } from '../components/ui/Spinner.js'
 function safeNextPath(raw: string | null): string {
   if (!raw || !raw.startsWith('/') || raw.startsWith('//')) return '/dashboard'
   return raw
+}
+
+/** The name, tagline and repo link around the sign-in card. This is the first
+ * page a signed-out visitor sees, so it has to say what the site is. Every
+ * self-hosted instance shows it, so the text describes the software, not any
+ * one instance. */
+function LoginFrame({ isPrivate, children }: { isPrivate: boolean; children: ReactNode }) {
+  const { t } = useTranslation()
+  return (
+    <div className="flex min-h-screen flex-col items-center justify-center gap-6 px-4 py-8">
+      <div className="flex flex-col items-center gap-1.5 text-center">
+        <div className="flex items-center gap-2.5">
+          <img src="/favicon.svg" alt="" className="h-8 w-8 shrink-0" />
+          <span className="text-xl font-bold">{t('app.name')}</span>
+        </div>
+        <p className="text-sm text-[var(--color-fg-muted)]">{t('app.tagline')}</p>
+      </div>
+      {children}
+      <div className="max-w-sm text-center text-xs leading-relaxed text-[var(--color-fg-muted)]">
+        <p>
+          {t('login.about')}{' '}
+          <a href={REPO_URL} className="underline hover:text-[var(--color-fg)]">
+            {t('login.repoLink')}
+          </a>
+        </p>
+        {isPrivate && <p>{t('login.privateInstance')}</p>}
+      </div>
+    </div>
+  )
 }
 
 export function LoginPage() {
@@ -96,9 +126,11 @@ export function LoginPage() {
     loginMfa.mutate()
   }
 
+  const isPrivate = settings?.registrationMode === 'closed'
+
   if (challengeToken) {
     return (
-      <div className="flex min-h-screen items-center justify-center px-4">
+      <LoginFrame isPrivate={isPrivate}>
         <Card className="w-full max-w-sm">
           <h1 className="mb-2 text-xl font-semibold">{t('login.mfaTitle')}</h1>
           <p className="mb-6 text-sm text-[var(--color-fg-muted)]">{t('login.mfaDescription')}</p>
@@ -127,12 +159,12 @@ export function LoginPage() {
             </button>
           </form>
         </Card>
-      </div>
+      </LoginFrame>
     )
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4">
+    <LoginFrame isPrivate={isPrivate}>
       <Card className="w-full max-w-sm">
         <h1 className="mb-6 text-xl font-semibold">{t('login.title')}</h1>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
@@ -174,6 +206,6 @@ export function LoginPage() {
           </p>
         )}
       </Card>
-    </div>
+    </LoginFrame>
   )
 }

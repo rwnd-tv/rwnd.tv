@@ -2,6 +2,14 @@
 
 rwnd.tv (rewind dot tv) is an open source project to help users track their TV Show and Movie watching activity.
 
+## Purpose
+
+rwnd.tv is a personal project: a replacement for trakt.tv that I run for myself. My own use decides what gets built and maintained.
+
+The code stays open source under the MIT license for anyone to run, fork or learn from, but without support. I don't run a public service, and don't plan to: hosting other people's accounts and data is a responsibility I don't want to take on. See [Support](../README.md#support) for what to expect.
+
+Multi-user support remains part of the app, because it works and self-hosters may want it.
+
 ## Aims
 
 Delivered, as of v1.0.0:
@@ -34,7 +42,7 @@ This is a living document whose aim is to capture the intent of the rwnd.tv proj
 
 ## Implementation
 
-I am not a web developer. I plan to implement this project by using Claude Code and I will be open about that. My hope is that I can generate the skeleton of a project which will grow beyond me and be adopted by the community. However even if that fails to happen, I hope I can build something that will solve my own needs and maybe others.
+I am not a web developer. I build this project with Claude Code and am open about that. The goal is something that solves my own needs; if it's useful to others too, so much the better.
 
 ## Metadata
 

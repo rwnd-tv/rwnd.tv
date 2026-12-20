@@ -36,11 +36,9 @@ function getTransport(): Transporter {
 // properties (`:root`, not the dark-mode overrides — an email client's
 // dark-mode handling can't be trusted the way the app's own CSS can, so
 // this always renders as the light theme regardless of the recipient's
-// system setting). `gradientFrom`/`gradientTo` match the landing page's
-// own hero/CTA gradient (apps/web/src/routes/LandingPage.tsx's `GRADIENT`
-// constant) rather than the flat `--color-primary` indigo, which on the
-// landing page is reserved for plain inline links — the gradient is what
-// actually reads as "the rwnd.tv brand" there.
+// system setting). `gradientFrom`/`gradientTo` are the rwnd.tv brand
+// gradient, used for the call-to-action button rather than the flat
+// `--color-primary` indigo, which is for plain inline links.
 const BRAND = {
   bg: '#f6f6f7',
   card: '#ffffff',

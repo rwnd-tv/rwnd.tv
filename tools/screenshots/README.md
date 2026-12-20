@@ -1,18 +1,7 @@
 # Screenshot tool
 
-Captures screenshots of a running rwnd.tv instance for two different
-destinations, selected with `TARGET`:
-
-- `TARGET=docs` (the default) — `README.md`'s screenshots, written to
-  `../../docs/screenshots/`.
-- `TARGET=landing` — the public landing page's screenshots
-  (`apps/web/src/routes/LandingPage.tsx`'s `<Shot>` component), written to
-  `../../apps/web/public/landing/`. Each shot is captured at the exact
-  aspect ratio its CSS container uses (`object-cover` + a fixed
-  `aspectRatio` style in `LandingPage.tsx`), so nothing gets cropped
-  unexpectedly — see the `LANDING_*_VIEWPORT` constants in `capture.ts` if a
-  container's `aspectRatio` ever changes; the capture viewport needs to
-  match it.
+Captures `README.md`'s screenshots from a running rwnd.tv instance, written
+to `../../docs/screenshots/`.
 
 Deliberately **outside** the pnpm workspace (`pnpm-workspace.yaml` only globs
 `apps/*`/`packages/*`) — it has its own `package.json` and lockfile, so it
@@ -54,16 +43,14 @@ Then capture:
 
 ```sh
 BASE_URL=https://dev.rwnd.tv EMAIL=demo@example.com PASSWORD=... pnpm start
-TARGET=landing BASE_URL=https://dev.rwnd.tv EMAIL=demo@example.com PASSWORD=... pnpm start
 ```
 
 `BASE_URL` defaults to `http://localhost:3000`.
 
 **Use a dedicated account with a small, curated watch history — not a
 personal one.** These screenshots go into a public repo forever. The
-account needs at least one logged watch for the show-detail shot (both
-targets) and the season shot (`landing` only) — without one, those shots
-are skipped with a warning rather than failing the run. `../seed-demo-account`
+account needs at least one logged watch for the show-detail shot; without
+one, that shot is skipped with a warning rather than failing the run. `../seed-demo-account`
 already guarantees this. If seeding it manually instead, a handful of
 shows/movies logged looks far better than just one: a gallery or grid
 with a single poster in an otherwise-empty row looks like a bug, not a

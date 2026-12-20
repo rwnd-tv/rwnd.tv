@@ -1,7 +1,11 @@
 # Contributing to rwnd.tv
 
-Thanks for considering contributing! This project is young and built in the
-open. See [docs/vision.md](docs/vision.md) for the intent behind it, and
+rwnd.tv is a personal project, shared as is. Issues and pull requests are
+open, but may not get a response, and a change that doesn't suit the
+maintainer's own use may be declined. If you need something specific, a fork
+is the surest way to get it; this guide covers working on the code either way.
+
+See [docs/vision.md](docs/vision.md) for the intent behind it, and
 [docs/adr/](docs/adr/) for why the codebase looks the way it does.
 
 ## Getting started
@@ -148,7 +152,8 @@ component.
 ## Reporting bugs / requesting features
 
 Please use the issue templates: they ask for the information needed to
-act on a report without a round trip.
+act on a report without a round trip. There's no support commitment, so a
+report may not be answered or acted on.
 
 ## Code of Conduct
 

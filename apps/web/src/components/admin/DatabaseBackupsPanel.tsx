@@ -11,15 +11,14 @@ import { Button } from '../ui/Button.js'
 import { Dialog } from '../ui/Dialog.js'
 import { Spinner } from '../ui/Spinner.js'
 import { usePanelOpen } from '../../lib/use-panel-open.js'
+import { REPO_URL } from '../../lib/repo-url.js'
 
 const QUERY_KEY = ['admin', 'databaseBackups']
 
-// Same source LandingPage.tsx links its self-hosting doc from — restoring
-// stays documented here too, since the manual shell procedure remains the
+// Restoring stays linked here too, since the manual shell procedure remains the
 // only option when restoreAvailable is false (not running under
 // docker-entrypoint.sh) or the caller isn't the owner.
-const REPO = 'https://github.com/rwnd-tv/rwnd.tv'
-const RESTORE_DOCS_URL = `${REPO}/blob/main/docs/self-hosting.md#restoring`
+const RESTORE_DOCS_URL = `${REPO_URL}/blob/main/docs/self-hosting.md#restoring`
 
 /** How long the "Restoring…" state polls GET /health before giving up and
  * telling the owner to check the host directly — generous relative to a

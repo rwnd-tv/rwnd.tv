@@ -1,6 +1,6 @@
 # Roadmap
 
-This is a living document; milestones will shift as the project grows. See [docs/vision.md](vision.md) for the intent behind the project, and [docs/adr/](adr/) for why specific technical choices were made.
+rwnd.tv is a personal project, so this roadmap follows its maintainer's own needs and nothing on it is a commitment. See [docs/vision.md](vision.md) for the intent behind the project, and [docs/adr/](adr/) for why specific technical choices were made.
 
 ## M1: Foundation & vertical slice ✅ done
 
@@ -114,6 +114,9 @@ that matter most when nobody is actively maintaining an instance
       Instance settings) so a self-hoster's `/` can skip rwnd.tv's own
       marketing page and go straight to `/login`. Defaults to `'marketing'`,
       so rwnd.tv's own instances are unaffected. See TODO_ARCHIVE.md.
+      The landing page and this setting were both removed 2026-12-20, when
+      the project became a personal one with no public service to promote
+      (see [vision.md](vision.md)); `/` now always goes to sign-in.
 - [x] **Quick-fix polish**: explain invite-only mode on the Create an
       account screen; fold the remaining duplicate `PlusIcon` copies into
       the shared one; watchlist detail page year/rating sort+filter
@@ -157,4 +160,4 @@ that matter most when nobody is actively maintaining an instance
 
 ## Not yet scheduled
 
-Ideas that are in scope for the project eventually but don't have a milestone yet: OIDC login (the `user_credentials` schema was designed for this from M1, see [ADR 0003](adr/0003-auth-model.md)), additional locales beyond English, mobile-friendly PWA installability, public/shareable profile pages.
+Ideas that have been considered but have no milestone, and may never be built: OIDC login (the `user_credentials` schema was designed for this from M1, see [ADR 0003](adr/0003-auth-model.md)), additional locales beyond English, mobile-friendly PWA installability, public/shareable profile pages.

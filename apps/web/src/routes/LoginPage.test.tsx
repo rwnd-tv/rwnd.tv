@@ -1,4 +1,4 @@
-import { describe, it, vi, beforeEach } from 'vitest'
+import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router'
@@ -24,7 +24,6 @@ vi.mock('../lib/api-client.js', async (importOriginal) => {
 const baseSettings: InstanceSettings = {
   instanceName: 'rwnd.tv',
   registrationMode: 'open',
-  landingMode: 'marketing',
   defaultLocale: 'en-GB',
   metadataProviderPriority: ['tmdb'],
   availableMetadataProviders: ['tmdb'],
@@ -54,18 +53,21 @@ const fakeUser: User = {
   createdAt: new Date().toISOString(),
 }
 
-function renderLoginPage(initialPath: string) {
-  vi.mocked(api.setup.status).mockResolvedValue({ required: false })
-  vi.mocked(api.settings.get).mockResolvedValue(baseSettings)
+function renderLoginPage(
+  initialPath: string,
+  settings: Partial<InstanceSettings> = {},
+  { user = null, setupRequired = false }: { user?: User | null; setupRequired?: boolean } = {},
+) {
+  vi.mocked(api.setup.status).mockResolvedValue({ required: setupRequired })
+  vi.mocked(api.settings.get).mockResolvedValue({ ...baseSettings, ...settings })
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
   render(
     <QueryClientProvider client={queryClient}>
-      <AuthContext.Provider
-        value={{ user: null, isLoading: false, refetch: () => Promise.resolve() }}
-      >
+      <AuthContext.Provider value={{ user, isLoading: false, refetch: () => Promise.resolve() }}>
         <MemoryRouter initialEntries={[initialPath]}>
           <Routes>
             <Route path="/login" element={<LoginPage />} />
+            <Route path="/setup" element={<div>Setup page</div>} />
             <Route path="/dashboard" element={<div>Dashboard</div>} />
             <Route path="/link-account" element={<div>Link account page</div>} />
           </Routes>
@@ -121,4 +123,49 @@ describe('LoginPage next redirect', () => {
 
     await screen.findByText('Dashboard')
   })
+})
+
+// '/' redirects here, so these two also decide what the root URL shows.
+describe('LoginPage redirects away', () => {
+  it('sends a signed-in user to the dashboard', async () => {
+    renderLoginPage('/login', {}, { user: fakeUser })
+
+    await screen.findByText('Dashboard')
+  })
+
+  it('sends a brand-new instance to setup', async () => {
+    renderLoginPage('/login', {}, { setupRequired: true })
+
+    await screen.findByText('Setup page')
+  })
+})
+
+describe('LoginPage project details', () => {
+  it('says what the site is and links to the repo', async () => {
+    renderLoginPage('/login')
+
+    expect(await screen.findByText('Track what you watch.')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'View it on GitHub' })).toHaveAttribute(
+      'href',
+      'https://github.com/rwnd-tv/rwnd.tv',
+    )
+  })
+
+  it('says the instance is private when registration is closed', async () => {
+    renderLoginPage('/login', { registrationMode: 'closed' })
+
+    expect(await screen.findByText('This is a private instance.')).toBeInTheDocument()
+  })
+
+  it.each(['open', 'invite'] as const)(
+    'does not call the instance private when registration is %s',
+    async (registrationMode) => {
+      // emailConfigured makes the register prompt render, which shows the
+      // settings have loaded before the absence is checked.
+      renderLoginPage('/login', { registrationMode, emailConfigured: true })
+
+      await screen.findByRole('link', { name: 'Register' })
+      expect(screen.queryByText('This is a private instance.')).not.toBeInTheDocument()
+    },
+  )
 })

@@ -19,7 +19,7 @@ permissions:
 jobs:
   # Detects whether this push/PR touches anything beyond documentation, so
   # a docs-only change (e.g. a docs/TODO.md edit) doesn't have to wait on
-  # the full two-arch `test` matrix below (lint/knip/typecheck/audit/test
+  # the full `test` job below (lint/knip/typecheck/audit/test
   # suite/Docker build+scan) — none of which can possibly be affected by a
   # markdown-only diff. `format` below still runs unconditionally for
   # every push, since Prettier does check `.md` files and a docs-only
@@ -93,15 +93,12 @@ jobs:
       - name: Format check
         run: pnpm format:check
 
-  # Both architectures run the full job identically — lint through the
-  # Docker build/scan — rather than assuming which steps are actually
-  # arch-sensitive (native deps like @node-rs/argon2/esbuild/tailwindcss-
-  # oxide resolve different per-platform binaries, and this is the only
-  # place arm64 gets tested before an actual release build; release.yml
-  # itself (2026-08-30) builds arm64 on this same native runner type, not
-  # QEMU, after a QEMU-emulation crash there twice in a row). Named `test`,
-  # not `ci` — a matrix job's status check posts as "test (amd64,
-  # ubuntu-latest)"/"test (arm64, ubuntu-24.04-arm)", not a stable "test",
+  # amd64 only. arm64 was dropped 2026-12-20: the project's own instances
+  # run on amd64, and arm64 releases could be blocked for days by Alpine
+  # publishing security fixes for aarch64 later than for x86_64. Still a
+  # matrix so an architecture can be added back as one more entry. Named
+  # `test`, not `ci` — a matrix job's status check posts as "test (amd64,
+  # ubuntu-latest)", not a stable "test",
   # so branch protection's required "ci" check (see the `ci` gate job
   # below) couldn't target it directly.
   #
@@ -121,8 +118,6 @@ jobs:
         include:
           - arch: amd64
             runner: ubuntu-latest
-          - arch: arm64
-            runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.runner }}
     services:
       postgres:
@@ -275,11 +270,8 @@ jobs:
         # Tagged (not pushed — that's release.yml) so the Trivy step below
         # can scan it. Also still catches a broken Dockerfile (e.g. a base
         # image bump that drops something the build relies on) before it
-        # reaches the release workflow, same as before this review. Each
-        # matrix leg builds for its own runner's native architecture —
-        # docker build with no --platform flag always targets the host,
-        # so this genuinely produces (and then scans) an arm64 image on
-        # the arm64 runner, not a cross-built one.
+        # reaches the release workflow, same as before this review. Builds
+        # for the runner's own architecture (no --platform flag).
         run: docker build -t rwnd-tv:ci-${{ matrix.arch }} .
 
       # M3 security review (F-19): the image build already happens above,

@@ -4,7 +4,7 @@ rwnd.tv ships as a single Docker image plus a PostgreSQL database.
 
 ## Requirements
 
-- Docker and Docker Compose
+- Docker and Docker Compose, on an x86-64 (amd64) machine: published images are amd64 only, so on ARM build the image yourself from the `Dockerfile`
 - At least one metadata provider: a free [TMDB API key](https://www.themoviedb.org/settings/api) (Settings → API → "API Key (v3 auth)"), and/or a [TheTVDB API key](https://www.thetvdb.com/api-information) (a commercial key, or a free "user-supported" key paired with your subscriber PIN)
 - A reverse proxy for TLS if you're exposing this beyond your local network (e.g. nginx-pm, Caddy, Traefik)
 

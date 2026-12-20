@@ -54,8 +54,8 @@ The backup and restore tests skip themselves when there's no `pg_dump` or
 CI does, against a throwaway Postgres 16 container with the Postgres 16
 client, so those tests run; it needs Docker and `postgresql-client-16`.
 
-CI (`.github/workflows/ci.yml`) runs all of the above, on both amd64 and
-arm64, plus a few things not worth running on every save locally: a
+CI (`.github/workflows/ci.yml`) runs all of the above, on amd64 (the only
+architecture images are published for), plus a few things not worth running on every save locally: a
 Trivy filesystem scan of the dependency tree for HIGH/CRITICAL
 vulnerabilities (blocking), a real `pnpm db:migrate` against a Postgres
 service container, a Docker build, and a separate Trivy HIGH/CRITICAL

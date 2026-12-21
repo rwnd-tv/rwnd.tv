@@ -70,7 +70,7 @@ importers:
         version: link:../../packages/shared
       drizzle-orm:
         specifier: ^0.45.4
-        version: 0.45.4(gel@2.2.0(supports-color@7.2.0))(postgres@4.1.1)
+        version: 0.45.4(gel@2.2.0(supports-color@7.2.0))(postgres@4.3.0)
       fflate:
         specifier: ^0.8.4
         version: 0.8.4
@@ -177,10 +177,10 @@ importers:
     dependencies:
       drizzle-orm:
         specifier: ^0.45.4
-        version: 0.45.4(gel@2.2.0(supports-color@7.2.0))(postgres@4.1.1)
+        version: 0.45.4(gel@2.2.0(supports-color@7.2.0))(postgres@4.3.0)
       postgres:
-        specifier: ^4.1.1
-        version: 4.1.1
+        specifier: ^4.3.0
+        version: 4.3.0
       tsx:
         specifier: ^4.23.16
         version: 4.23.16
@@ -2550,8 +2550,8 @@ packages:
     resolution: {integrity: sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==}
     engines: {node: ^10 || ^12 || >=14}
 
-  postgres@4.1.1:
-    resolution: {integrity: sha512-1kJDojqNZC+iTHHXh6eif0J98LUtyLAePe/qkW1GK35eh2JixlsAiIKq3FGI+xqI+SUGTNodzf7TScVeIIyUug==}
+  postgres@4.3.0:
+    resolution: {integrity: sha512-szNqTXEd4J7oYteLv420B2uDz1dVciUuS15aLjiJUdLma3vRpgxXJgX6cbYiAK8BfLmSwhhdnqe8xgC5Dsuy2w==}
     engines: {node: '>=18'}
 
   prelude-ls@1.2.1:
@@ -4245,10 +4245,10 @@ snapshots:
       esbuild: 0.25.12
       tsx: 4.23.16
 
-  drizzle-orm@0.45.4(gel@2.2.0(supports-color@7.2.0))(postgres@4.1.1):
+  drizzle-orm@0.45.4(gel@2.2.0(supports-color@7.2.0))(postgres@4.3.0):
     optionalDependencies:
       gel: 2.2.0(supports-color@7.2.0)
-      postgres: 4.1.1
+      postgres: 4.3.0
 
   electron-to-chromium@1.5.415: {}
 
@@ -4880,7 +4880,7 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.3.0
 
-  postgres@4.1.1: {}
+  postgres@4.3.0: {}
 
   prelude-ls@1.2.1: {}
 

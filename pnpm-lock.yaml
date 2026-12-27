@@ -54,8 +54,8 @@ importers:
         specifier: ^2.1.11
         version: 2.1.11(hono@5.0.3)
       '@hono/swagger-ui':
-        specifier: ^0.6.2
-        version: 0.6.2(hono@5.0.3)
+        specifier: ^0.6.5
+        version: 0.6.5(hono@5.0.3)
       '@hono/zod-openapi':
         specifier: ^1.6.4
         version: 1.6.4(hono@5.0.3)(zod@4.6.7)
@@ -816,8 +816,8 @@ packages:
     peerDependencies:
       hono: ^4 || ^5.0.0-0
 
-  '@hono/swagger-ui@0.6.2':
-    resolution: {integrity: sha512-EDLlBS+LwpAhhh5K45YH85Yyk9GJuD2E7rKdjTZsBObksXaBz+8jPsen5XZqOS9unw6H1CDq0LKzp0c51K6lsA==}
+  '@hono/swagger-ui@0.6.5':
+    resolution: {integrity: sha512-2zTQSYn68kMs4kHRe6JgjwOIQ5aw2LEp8ceomQIM20CMb9vcgqh3mbz2Y3B9bu7qRoYGXN3pJ0SZTJNaWfacbw==}
     peerDependencies:
       hono: '>=4.0.0'
 
@@ -3464,7 +3464,7 @@ snapshots:
     dependencies:
       hono: 5.0.3
 
-  '@hono/swagger-ui@0.6.2(hono@5.0.3)':
+  '@hono/swagger-ui@0.6.5(hono@5.0.3)':
     dependencies:
       hono: 5.0.3
 

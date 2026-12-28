@@ -16,7 +16,7 @@
   "dependencies": {
     "@hono/node-server": "^2.1.11",
     "@hono/swagger-ui": "^0.6.5",
-    "@hono/zod-openapi": "^1.6.4",
+    "@hono/zod-openapi": "^1.7.0",
     "@node-rs/argon2": "^2.2.2",
     "@rwnd/db": "workspace:*",
     "@rwnd/shared": "workspace:*",
